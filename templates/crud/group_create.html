@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+
+{% block main %}
+    <h1>Создать группу</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <p>
+            <label>Имя:</label> 
+            <input type="text" name="name">
+        </p>
+        <p>
+            <label>Дата начала:</label>
+            <input type="text" name="start_date">
+        </p>
+        <p>
+            <label>Дата окончания:</label>
+            <input type="text" name="end_date">
+        </p>
+        <p>
+            <label>Курс:</label>
+            <input type="text" name="course">
+        </p>
+        <p>
+            <label>Количество студентов:</label>
+            <input type="number" name="students_count">
+        </p>
+        <p>
+            <label>Договор:</label>
+            <input type="number" name="contract">
+        </p>
+        <p>
+            <label>Преподаватель:</label>
+            <select name="teacher">
+                <option value="">-- Выберите преподавателя --</option>
+                {% for teacher in teachers %}
+                    <option value="{{ teacher.id }}">{{ teacher.name }}</option>
+                {% endfor %}
+            </select>
+        </p>
+
+
+        <button type="submit">Создать</button>
+    </form>
+
+    <a href="{% url 'main' %}">Назад</a>
+
+{% endblock main %}
