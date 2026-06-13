@@ -18,9 +18,9 @@ urlpatterns = [
     path('student-update/<int:id>/', update_student, name='update_student'),
 
     # ----- Teachers -----
-    path("teacher-create/", create_student, name="create_student"),
-    path("teacher-detail/<int:id>/", student_detail, name="student_detail"),
-    path('teacher-update/<int:id>/', update_student, name='update_student'),
+    # path("teacher-create/", create_student, name="create_student"),
+    # path("teacher-detail/<int:id>/", student_detail, name="student_detail"),
+    # path('teacher-update/<int:id>/', update_student, name='update_student'),
 
     # ----- Group -----
     path("group-create/", create_group, name="create_group"),

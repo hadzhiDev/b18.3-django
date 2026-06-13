@@ -2,48 +2,21 @@
 
 
 {% block main %}
-    <h1>Создать студента</h1>
+<h1>Добавить студента</h1>
 
     <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
+        {% for field in form %}
+            <div>
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <span style="color: red;">{{ field.errors }}</span>
+                {% endif %}
+            </div>
+        {% endfor %}
 
-        <p>
-            <label>Имя:</label> 
-            <input type="text" name="first_name">
-        </p>
-        <p>
-            <label>Фамилия:</label>
-            <input type="text" name="last_name">
-        </p>
-        <p>
-            <label>Возраст:</label>
-            <input type="number" name="age">
-        </p>
-        <p>
-            <label>Номер телефона:</label>
-            <input type="text" name="phone_number">
-        </p>
-        <p>
-            <label>Номер телефона родителя:</label>
-            <input type="text" name="parent_phone_number">
-        </p>
-        <p>
-            <label>Группа:</label>
-            <select name="group">
-                <option value="">-- Выберите группу --</option>
-                {% for group in groups %}
-                    <option value="{{ group.id }}">{{ group.name }}</option>
-                {% endfor %}
-            </select>
-        </p>
-        <p>
-            <label>Аватарка:</label>
-            <input type="file" name="avatar">
-        </p>
-
-        <button type="submit">Создать</button>
+        <button type="submit">Сохранить</button>
+        <a href="{% url 'main' %}">Отмена</a>
     </form>
-
-    <a href="{% url 'main' %}">Назад</a>
-
 {% endblock main %}

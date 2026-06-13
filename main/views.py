@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect
 
+from main.forms import StudentForm
 from main.models import Student, Group, Teacher, StudentMark
 
 # Create your views here.
@@ -27,27 +28,38 @@ def student_detail(request, id):
 
 def create_student(request):
     if request.method == 'POST':
-        first_name = request.POST.get('first_name')
-        last_name = request.POST.get('last_name')
-        age = request.POST.get('age')
-        phone_number = request.POST.get('phone_number')
-        parent_phone_number = request.POST.get('parent_phone_number')
-        group_id = request.POST.get('group')
-        avatar = request.FILES.get('avatar')
+        form = StudentForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('main')
+    else:
+        form = StudentForm()
+    return render(request, 'crud/create_student.html', {'form': form})
 
-        Student.objects.create(
-            first_name=first_name,
-            last_name=last_name,
-            age=age,
-            phone_number=phone_number,
-            parent_phone_number=parent_phone_number,
-            group_id=group_id,
-            avatar=avatar
-        )
-        return redirect('main')
 
-    groups = Group.objects.all()
-    return render(request, 'crud/create_student.html', {'groups': groups})
+# def create_student(request):
+#     if request.method == 'POST':
+#         first_name = request.POST.get('first_name')
+#         last_name = request.POST.get('last_name')
+#         age = request.POST.get('age')
+#         phone_number = request.POST.get('phone_number')
+#         parent_phone_number = request.POST.get('parent_phone_number')
+#         group_id = request.POST.get('group')
+#         avatar = request.FILES.get('avatar')
+
+#         Student.objects.create(
+#             first_name=first_name,
+#             last_name=last_name,
+#             age=age,
+#             phone_number=phone_number,
+#             parent_phone_number=parent_phone_number,
+#             group_id=group_id,
+#             avatar=avatar
+#         )
+#         return redirect('main')
+
+#     groups = Group.objects.all()
+#     return render(request, 'crud/create_student.html', {'groups': groups})
 
 
 def update_student(request, id):

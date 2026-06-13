@@ -67,3 +67,8 @@ footer, header{
     max-width: 80%;
     max-height: 80vh; 
 }
+
+
+.input_class{
+    margin: 10px 0;
+}

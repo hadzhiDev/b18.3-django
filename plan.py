@@ -740,3 +740,141 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView, D
 
 
 
+
+# Сигналы (Signals) — это способ сообщать другим частям программы, что произошло какое-то событие.
+# Например:
+
+# пользователь зарегистрировался → отправляем приветственное письмо
+# студент удалён → удаляем его аватар из папки
+# создана группа → создаём запись в статистике
+
+# Проще говоря:
+# Сигнал = событие, на которое можно “подписаться” и реагировать кодом.
+
+
+# Как работают сигналы
+
+# Есть две стороны:
+
+# | Роль                      | Описание                                                                  |
+# | ------------------------- | ------------------------------------------------------------------------- |
+# | **Отправитель (Sender)**  | Модель или объект, который “посылает сигнал” (например, `Student.save()`) |
+# | **Получатель (Receiver)** | Функция, которая “слушает сигнал” и выполняет действия                    |
+
+
+
+# Основные встроенные сигналы Django
+# Сигнал	Когда срабатывает
+# pre_save	Перед сохранением объекта
+# post_save	После сохранения объекта
+# pre_delete	Перед удалением объекта
+# post_delete	После удаления объекта
+# m2m_changed	При изменении связи ManyToMany
+# request_started	Перед обработкой HTTP-запроса
+# request_finished	После завершения запроса
+# user_logged_in / user_logged_out	При входе/выходе пользователя
+
+
+
+
+
+
+
+
+
+# Что такое Django Forms?Django Forms — это инструмент Django, который помогает вам:
+
+# Отображать HTML-поля на странице
+# Валидировать данные, которые ввёл пользователь
+# Сохранять данные в базу данных
+
+
+# from django.shortcuts import render, redirect, get_object_or_404
+# from .models import Student
+# from .forms import StudentForm
+
+
+# def student_create(request):
+#     if request.method == 'POST':
+#         form = StudentForm(request.POST, request.FILES)
+#         if form.is_valid():
+#             form.save()
+#             return redirect('student_list')
+#     else:
+#         form = StudentForm()
+#     return render(request, 'students/student_create.html', {'form': form})
+
+
+# def student_update(request, pk):
+#     student = get_object_or_404(Student, pk=pk)
+#     if request.method == 'POST':
+#         form = StudentForm(request.POST, request.FILES, instance=student)
+#         if form.is_valid():
+#             form.save()
+#             return redirect('student_list')
+#     else:
+#         form = StudentForm(instance=student)
+#     return render(request, 'students/student_update.html', {
+#         'form': form,
+#         'student': student
+#     })
+
+
+
+
+
+# {% extends 'base.html' %}
+
+# {% block content %}
+# <h1>Добавить студента</h1>
+
+# <form method="post" enctype="multipart/form-data">
+#     {% csrf_token %}
+
+#     {% for field in form %}
+#         <div>
+#             <label>{{ field.label }}</label>
+#             {{ field }}
+#             {% if field.errors %}
+#                 <span style="color: red;">{{ field.errors }}</span>
+#             {% endif %}
+#         </div>
+#     {% endfor %}
+
+#     <button type="submit">Сохранить</button>
+#     <a href="{% url 'student_list' %}">Отмена</a>
+# </form>
+# {% endblock %}
+
+
+
+
+# {% extends 'base.html' %}
+
+# {% block content %}
+# <h1>Редактировать: {{ student.first_name }} {{ student.last_name }}</h1>
+
+# <form method="post" enctype="multipart/form-data">
+#     {% csrf_token %}
+
+#     {% for field in form %}
+#         <div>
+#             <label>{{ field.label }}</label>
+#             {{ field }}
+#             {% if field.errors %}
+#                 <span style="color: red;">{{ field.errors }}</span>
+#             {% endif %}
+#         </div>
+#     {% endfor %}
+
+#     {% if student.avatar %}
+#         <div>
+#             <p>Текущий аватар:</p>
+#             <img src="{{ student.avatar.url }}" width="100">
+#         </div>
+#     {% endif %}
+
+#     <button type="submit">Обновить</button>
+#     <a href="{% url 'student_list' %}">Отмена</a>
+# </form>
+# {% endblock %}
