@@ -45,3 +45,30 @@ class RegisterSerializer(serializers.ModelSerializer):
         Token.objects.create(user=user)
         return validated_data
 
+
+class ProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ("email", "phone_number", "first_name", "last_name", "avatar",
+                  "date_of_birth")
+        read_only_fields = ("email",)
+        
+
+class ChangePasswordSerializer(serializers.Serializer):
+    old_password = serializers.CharField(write_only=True)
+    new_password = serializers.CharField(write_only=True, validators=[validate_password])
+
+    def validate(self, attrs: dict):
+        user: User = self.context["request"].user
+        # print(attrs.get("old_password"))
+        # print(attrs.get("new_password"))
+        if not user.check_password(attrs.get("old_password")):
+            raise serializers.ValidationError("Старый пароль неверен")
+        return attrs
+    
+    def save(self, **kwargs):
+        user: User = self.context["request"].user
+        user.set_password(self.validated_data["new_password"])
+        user.save()
+        return user
+    

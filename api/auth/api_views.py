@@ -1,9 +1,10 @@
 from rest_framework.response import Response
 from rest_framework.decorators import permission_classes, api_view
 from rest_framework import status
+from rest_framework.permissions import IsAuthenticated
 
 from accounts.models import User
-from .serializers import LoginSerializer, RegisterSerializer
+from .serializers import LoginSerializer, RegisterSerializer, ProfileSerializer, ChangePasswordSerializer
 
 
 @api_view(["POST"])
@@ -20,3 +21,29 @@ def custom_register(request):
     serializer.is_valid(raise_exception=True)
     serializer.save()
     return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+
+@api_view(["GET", "PUT", "PATCH"])
+@permission_classes([IsAuthenticated])
+def profile(request):
+    user = request.user
+    if request.method == "GET":
+        serializer = ProfileSerializer(user)
+        return Response(serializer.data)
+    
+    if request.method in ["PUT", "PATCH"]:
+    # if request.method == "PUT" or request.method == "PATCH":
+        serializer = ProfileSerializer(user, request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def change_password(request):
+    serializer = ChangePasswordSerializer(data=request.data, context={"request": request})
+    serializer.is_valid(raise_exception=True)
+    serializer.save()
+    return Response({"detail": "Пароль успешно изменен."})
+    
