@@ -1,6 +1,7 @@
 from rest_framework.response import Response
 from rest_framework.decorators import permission_classes, api_view
 from rest_framework import status
+from rest_framework.authtoken.models import Token
 from rest_framework.permissions import IsAuthenticated
 
 from accounts.models import User
@@ -46,4 +47,31 @@ def change_password(request):
     serializer.is_valid(raise_exception=True)
     serializer.save()
     return Response({"detail": "Пароль успешно изменен."})
-    
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def logout(request):
+    user: User = request.user
+    token = Token.objects.filter(user=user)
+    token.delete()
+    return Response(
+        {
+            "detail": "Вы успешно вышли из системы."
+        }, 
+        status=status.HTTP_200_OK
+    )
+
+
+@api_view(["POST"])
+@permission_classes([IsAuthenticated])
+def deactivate(request):
+    user: User = request.user
+    user.is_active = False
+    user.save()
+    return Response(
+        {
+            "detail": "Вы успешно вышли из системы и деактивировали свою учетную запись."
+        }, 
+        status=status.HTTP_200_OK
+    )

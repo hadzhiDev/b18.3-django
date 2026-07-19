@@ -346,3 +346,28 @@
 # Каждый пользователь получает один фиксированный токен, который хранится в таблице БД (authtoken_token), привязанный к его user id.
 # Клиент отправляет его так: Authorization: Token <токен>
 # По умолчанию токен не истекает, это не JWT — просто случайная строка, по которой DRF ищет пользователя в базе.
+
+
+
+
+
+
+# Generic views — это готовые классы, которые уже содержат типовую логику CRUD.
+# Ты просто указываешь:
+#  • какой queryset
+#  • какой сериализатор
+#  • какие пермишены
+
+# И всё — DRF сам делает остальное.
+
+# Generic views = меньше кода, меньше ошибок, быстрее разработка.
+
+# Пример с ListCreateAPIView:
+
+
+# class StudentListCreateView(ListCreateAPIView):
+#     queryset = Product.objects.all()
+#     serializer_class = ProductSerializer
+
+
+

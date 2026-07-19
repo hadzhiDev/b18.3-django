@@ -9,7 +9,7 @@ from .models import User
 class UserAdmin(UserAdmin):
     fieldsets = (
         (None, {"fields": ("email", "password")}),
-        (_("Personal info"), {"fields": ("first_name", "last_name")}),
+        (_("Personal info"), {"fields": ("first_name", "last_name", "avatar", "phone_number", "date_of_birth")}),
         (
             _("Permissions"),
             {
