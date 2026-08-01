@@ -63,4 +63,4 @@ class StudentMarkAdmin(admin.ModelAdmin):
 admin.site.register(Student, StudentAdmin)
 admin.site.register(Group, GroupAdmin)
 admin.site.register(StudentMark, StudentMarkAdmin)
-# admin.site.register(Teacher, TeacherAdmin)
+admin.site.register(Teacher)

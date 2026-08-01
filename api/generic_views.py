@@ -21,6 +21,7 @@ from main.models import Student
 #     serializers = StudentSerializer(students, many=True)
 #     return Response(serializers.data)
 
+
 class StudentListCreateView(ListCreateAPIView):
     queryset = Student.objects.all()
     serializer_class = StudentModelSerializer

@@ -33,3 +33,14 @@ class StudentSerializer(serializers.Serializer):
         return instance
 
 
+class GroupModelSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Group
+        fields = "__all__"
+
+
+
+class TeacherModelSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Teacher
+        fields = "__all__"
