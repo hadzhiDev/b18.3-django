@@ -9,6 +9,7 @@ class StudentViewSet(ModelViewSet):
     queryset = Student.objects.all()
     serializer_class = StudentModelSerializer
     pagination_class = SimplePagePagination
+    
 
 
 class GroupViewSet(ModelViewSet):

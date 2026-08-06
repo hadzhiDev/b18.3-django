@@ -2,13 +2,14 @@ from rest_framework.response import Response
 from rest_framework.decorators import permission_classes, api_view
 from rest_framework import status
 from rest_framework.authtoken.models import Token
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import IsAuthenticated, AllowAny
 
 from accounts.models import User
 from .serializers import LoginSerializer, RegisterSerializer, ProfileSerializer, ChangePasswordSerializer
 
 
 @api_view(["POST"])
+@permission_classes([AllowAny])
 def custom_login(request):
     serializer = LoginSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)
@@ -17,6 +18,7 @@ def custom_login(request):
     
 
 @api_view(["POST"])
+@permission_classes([AllowAny])
 def custom_register(request):
     serializer = RegisterSerializer(data=request.data)
     serializer.is_valid(raise_exception=True)

@@ -17,7 +17,7 @@ class LoginSerializer(serializers.Serializer):
         user = authenticate(email=attrs['email'], password=attrs['password'])
 
         if not user:
-            raise serializers.ValidationError("Неверный email или пароль")
+            raise serializers.ValidationError("Неверный email или пароль", code="authorization")
 
         token, _ = Token.objects.get_or_create(user=user)
         return {"token": token.key, "email": user.email}
