@@ -8,7 +8,7 @@ from main.models import Student
 
 
 @api_view(["GET"])
-@permission_classes([])
+@permission_classes([IsAuthenticated])
 def students_list(request):
     students = Student.objects.all()
     serializers = StudentSerializer(students, many=True)
@@ -16,6 +16,7 @@ def students_list(request):
 
 
 @api_view(["GET"])
+@permission_classes([IsAuthenticated])
 def student_detail(request, pk):
     student = Student.objects.get(pk=pk)
     serializer = StudentSerializer(student)
@@ -23,6 +24,7 @@ def student_detail(request, pk):
 
 
 @api_view(["POST"])
+@permission_classes([IsAdminUser])
 def student_create(request):
     print(request.data)
     serializer = StudentSerializer(data=request.data)
@@ -33,6 +35,7 @@ def student_create(request):
 
 
 @api_view(["PUT"])
+@permission_classes([IsAdminUser])
 def student_update(request, pk):
     student = Student.objects.get(pk=pk)
     serializer = StudentSerializer(student, data=request.data)
@@ -43,6 +46,7 @@ def student_update(request, pk):
 
 
 @api_view(["DELETE"])
+@permission_classes([IsAdminUser])
 def student_delete(request, pk):
     student = Student.objects.get(pk=pk)
     student.delete()
